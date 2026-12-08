@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Berpikir Komputasional - Kelas 5</title>
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-form {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .step-text {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-move {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.err {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .links-box {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .links-box a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <span class="badge">Koding &amp; Kecerdasan Artifisial • Kelas 5</span>
+      <h1>Petualangan Berpikir Komputasional</h1>
+      <p>Susun langkah <strong>Algoritma</strong> menyiapkan tas sekolah sebelum berangkat ke sekolah agar urutan kegiatannya tepat!</p>
+
+      <div class="grid-form">
+        <div>
+          <label for="nama">Nama Lengkap</label>
+          <input id="nama" type="text" placeholder="Contoh: Nadia Putri" required />
+        </div>
+        <div>
+          <label for="kelas">Kelas</label>
+          <input id="kelas" type="text" placeholder="5A" required />
+        </div>
+        <div>
+          <label for="absen">No. Absen</label>
+          <input id="absen" type="number" placeholder="12" min="1" required />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Misi 1: Susun Algoritma Menyiapkan Tas Sekolah</h2>
+      <p>Gunakan tombol <strong>▲</strong> dan <strong>▼</strong> untuk mengurutkan langkah dari nomor 1 sampai 4.</p>
+
+      <div id="stepList" class="step-list"></div>
+
+      <button id="checkBtn" class="btn-primary" type="button">Periksa Urutan &amp; Kirim Nilai</button>
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <div class="card links-box">
+      <strong>Sumber Belajar Guru &amp; Siswa:</strong>
+      <ul>
+        <li>Panduan Guru &amp; LKPD: <a href="https://docs.google.com/" target="_blank" rel="noopener noreferrer">Buka di Google Docs</a> (ganti dengan tautan dokumen kelas Anda)</li>
+        <li>Rekap Nilai Kelas: <a href="https://sheets.google.com/" target="_blank" rel="noopener noreferrer">Lihat di Google Spreadsheet</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Ganti URL di bawah dengan Web App URL hasil deploy Google Apps Script
+    const GOOGLE_SCRIPT_URL = "MASUKKAN_WEB_APP_URL_APPS_SCRIPT_ANDA";
+
+    const correctOrder = [
+      "Cek jadwal pelajaran besok",
+      "Ambil buku tulis dan buku paket sesuai jadwal",
+      "Masukkan tempat pensil dan botol minum ke tas",
+      "Ritsleting tas dan letakkan dekat pintu"
+    ];
+
+    let currentSteps = [
+      "Masukkan tempat pensil dan botol minum ke tas",
+      "Cek jadwal pelajaran besok",
+      "Ritsleting tas dan letakkan dekat pintu",
+      "Ambil buku tulis dan buku paket sesuai jadwal"
+    ];
+
+    const stepListEl = document.getElementById("stepList");
+    const feedbackEl = document.getElementById("feedback");
+
+    function renderSteps() {
+      stepListEl.innerHTML = "";
+      currentSteps.forEach((step, idx) => {
+        const row = document.createElement("div");
+        row.className = "step-item";
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "step-text";
+        textSpan.textContent = `${idx + 1}. ${step}`;
+
+        const btns = document.createElement("div");
+        btns.className = "btn-group";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "btn-move";
+        upBtn.textContent = "▲";
+        upBtn.disabled = idx === 0;
+        upBtn.onclick = () => moveStep(idx, -1);
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "btn-move";
+        downBtn.textContent = "▼";
+        downBtn.disabled = idx === currentSteps.length - 1;
+        downBtn.onclick = () => moveStep(idx, 1);
+
+        btns.appendChild(upBtn);
+        btns.appendChild(downBtn);
+        row.appendChild(textSpan);
+        row.appendChild(btns);
+        stepListEl.appendChild(row);
+      });
+    }
+
+    function moveStep(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= currentSteps.length) return;
+      const temp = currentSteps[index];
+      currentSteps[index] = currentSteps[target];
+      currentSteps[target] = temp;
+      renderSteps();
+    }
+
+    async function sendToSpreadsheet(payload) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith("MASUKKAN_")) {
+        return { skipped: true };
+      }
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      return { skipped: false };
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", async () => {
+      const nama = document.getElementById("nama").value.trim();
+      const kelas = document.getElementById("kelas").value.trim();
+      const absen = document.getElementById("absen").value.trim();
+
+      if (!nama || !kelas || !absen) {
+        feedbackEl.className = "feedback err";
+        feedbackEl.textContent = "Lengkapi dulu Nama, Kelas, dan No. Absen ya!";
+        return;
+      }
+
+      let matched = 0;
+      currentSteps.forEach((step, idx) => {
+        if (step === correctOrder[idx]) matched++;
+      });
+
+      const score = Math.round((matched / correctOrder.length) * 100);
+      const isPerfect = score === 100;
+
+      feedbackEl.className = isPerfect ? "feedback ok" : "feedback err";
+      feedbackEl.textContent = isPerfect
+        ? `Hebat, ${nama}! Urutan algoritmamu tepat semua. Nilai kamu: ${score}/100.`
+        : `Hampir tepat, ${nama}! Posisi benar: ${matched}/${correctOrder.length}. Nilai kamu: ${score}/100.`;
+
+      const result = await sendToSpreadsheet({
+        nama,
+        kelas,
+        absen,
+        score,
+        matched,
+        total: correctOrder.length
+      });
+
+      if (!result.skipped) {
+        feedbackEl.textContent += " Nilai sudah dikirim ke Google Spreadsheet.";
+      }
+    });
+
+    renderSteps();
+  </script>
+</body>
+</html>
